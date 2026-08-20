@@ -1,0 +1,1 @@
+import express from'express';import{contracts}from'./domain.mjs';const d=contracts(),a=express();a.get('/health',(_,r)=>r.json({status:'ok',contracts:d.items.length}));const p=Number(process.env.CONTRACT_PORT)||19700;a.listen(p,'0.0.0.0',()=>console.log(`Contract testing service on 0.0.0.0:${p}`));
